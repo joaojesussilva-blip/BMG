@@ -1,1 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMG | Carnes de Qualidade</title>
+<style>
+  :root {
+    /* TROQUE AQUI PELA FOTO DA EMPRESA */
+    --foto-empresa: url('https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=1600');
 
+    --azul-escuro: #031a4a;
+    --azul: #0b3fd1;
+    --azul-claro: #3d8bff;
+    --branco: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: var(--branco);
+    line-height: 1.6;
+    /* foto de fundo com camada azul por cima */
+    background:
+      linear-gradient(160deg, rgba(3,26,74,.92), rgba(11,63,209,.78)),
+      var(--foto-empresa) center / cover fixed no-repeat;
+    min-height: 100vh;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: rgba(3, 26, 74, .85);
+    backdrop-filter: blur(6px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .logo { font-size: 1.8rem; font-weight: 800; letter-spacing: 3px; }
+  .logo span { color: var(--azul-claro); }
+  nav a {
+    color: var(--branco);
+    text-decoration: none;
+    margin-left: 24px;
+    font-weight: 500;
+    transition: color .3s;
+  }
+  nav a:hover { color: var(--azul-claro); }
+
+  .hero {
+    text-align: center;
+    padding: 130px 8% 110px;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--azul-claro); }
+  .hero p {
+    max-width: 650px;
+    margin: 0 auto 35px;
+    font-size: 1.15rem;
+    opacity: .95;
+  }
+  .btn {
+    display: inline-block;
+    padding: 15px 38px;
+    background: var(--azul-claro);
+    color: var(--azul-escuro);
+    font-weight: 700;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: transform .3s, box-shadow .3s;
+  }
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(61,139,255,.5);
+  }
+
+  section { padding: 70px 8%; }
+  h2 { text-align: center; font-size: 2.2rem; margin-bottom: 40px; }
+
+  .sobre {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.1rem;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+  }
+  .card {
+    background: rgba(11, 63, 209, .55);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 18px;
+    padding: 30px;
+    text-align: center;
+    backdrop-filter: blur(4px);
+    transition: transform .3s, background .3s;
+  }
+  .card:hover { transform: translateY(-8px); background: rgba(11,63,209,.8); }
+  .card .icone { font-size: 2.8rem; margin-bottom: 12px; }
+  .card h3 { margin-bottom: 8px; color: var(--azul-claro); }
+
+  .contato { text-align: center; }
+  .contato p { margin-bottom: 8px; font-size: 1.1rem; }
+
+  footer {
+    text-align: center;
+    padding: 25px;
+    background: var(--azul-escuro);
+    font-size: .9rem;
+  }
+
+  @media (max-width: 600px) {
+    nav a { margin-left: 12px; font-size: .9rem; }
+    .hero { padding: 90px 6% 70px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">BM<span>G</span></div>
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#produtos">Carnes</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>BMG: <span>carne de qualidade</span> do corte à sua mesa</h1>
+  <p>Tradição, frescor e compromisso em cada corte. Conheça a BMG e descubra o sabor que faz a diferença.</p>
+  <a href="#produtos" class="btn">Ver nossas carnes</a>
+</div>
+
+<section id="sobre">
+  <h2>Sobre a BMG</h2>
+  <p class="sobre">
+    A BMG trabalha com carnes selecionadas, com controle rigoroso de qualidade em todas as etapas,
+    da origem até a entrega. Nosso objetivo é oferecer produtos frescos, saborosos e seguros
+    para quem valoriza o que há de melhor na mesa.
+  </p>
+</section>
+
+<section id="produtos">
+  <h2>Nossas Carnes</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="icone">🥩</div>
+      <h3>Carne Bovina</h3>
+      <p>Cortes nobres e tradicionais, selecionados com cuidado.</p>
+    </div>
+    <div class="card">
+      <div class="icone">🍗</div>
+      <h3>Aves</h3>
+      <p>Frango fresco, macio e de excelente procedência.</p>
+    </div>
+    <div class="card">
+      <div class="icone">🥓</div>
+      <h3>Suínos</h3>
+      <p>Cortes suculentos para o dia a dia e para ocasiões especiais.</p>
+    </div>
+    <div class="card">
+      <div class="icone">🔥</div>
+      <h3>Linha Churrasco</h3>
+      <p>Tudo o que você precisa para um churrasco perfeito.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="contato">
+  <h2>Fale com a BMG</h2>
+  <p>📞 (00) 00000-0000</p>
+  <p>✉️ contato@bmg.com.br</p>
+  <p>📍 Seu endereço aqui</p>
+</section>
+
+<footer>
+  © 2026 BMG – Todos os direitos reservados.
+</footer>
+
+</body>
+</html>
